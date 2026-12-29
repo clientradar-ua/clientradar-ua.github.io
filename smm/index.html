@@ -27,16 +27,31 @@ td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}.wrap{
 .pass{position:relative}.pass input{padding-right:104px!important}.pass button{position:absolute;right:5px;top:5px;height:38px;border:0;background:none;color:var(--acc);font-size:14px;font-weight:600;padding:0 10px}
 #enter{width:100%;height:48px;font-size:16px;font-weight:600;background:var(--acc);border-color:var(--acc);color:var(--bg);border-radius:10px;margin-top:4px}#enter:disabled{opacity:.65;cursor:progress}
 #lock .mute{text-align:center;margin:16px 0 0}#lock #error{margin:0}#lock #error:not(:empty){background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 16px}#lock #error.bad:not(:empty){background:var(--badbg);color:var(--bad)}
-.field{margin-bottom:16px}#lock .field input{margin:0}#lock .field input[aria-invalid=true]{border-color:var(--bad);background:var(--badbg)}#lock .field input[aria-invalid=true]:focus{outline-color:var(--bad)}.hint{color:var(--bad);font-size:14px;margin:6px 0 0}.hint:empty{display:none}
+.field{margin-bottom:16px}#lock .field input{margin:0}#lock .field input[aria-invalid=true]{border-color:var(--bad);background:var(--badbg)}#lock .field input[aria-invalid=true]:focus{outline-color:var(--bad)}#lock .remember{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:400;margin:0 0 16px;padding:4px 0;cursor:pointer;width:fit-content}#lock .remember input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--acc);cursor:pointer}
+.hint{color:var(--bad);font-size:14px;margin:6px 0 0}.hint:empty{display:none}
 @media(prefers-reduced-motion:no-preference){.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}}
 @media(max-width:400px){#lock{padding:28px 20px 22px}}[hidden]{display:none!important}
 .about label{display:block;margin:0 0 12px}.about label span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}.steps{margin-top:10px}.step[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:600}.wait{color:var(--acc);font-weight:600}
 textarea{font:inherit;font-size:15px;width:100%;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:none}}
+#promo{display:none}
+@media(max-width:999px){#side{display:contents}}
+@media(min-width:1000px){
+.locked main{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.locked #side,.locked #view{display:none}
+.locked #promo{display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;min-height:100vh;padding:64px clamp(48px,7vw,120px);background:#6f2450;color:#fff}
+#promo h2{font-size:clamp(34px,3.2vw,46px);line-height:1.15;margin:0 0 28px;max-width:13em;text-wrap:balance}#promo ul{list-style:none;margin:0;padding:0;max-width:30em;font-size:18px}#promo li{padding:14px 0;border-top:1px solid rgb(255 255 255/.22)}#promo>*:not(.radar){position:relative}
+#promo .radar{position:absolute;width:640px;right:-210px;bottom:-230px;opacity:.16}
+#lock{justify-self:center;width:min(100% - 64px,420px)}
+body:not(.locked) main{max-width:1480px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:36px;padding:0 32px 64px;align-items:start}
+#side{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:28px 4px}#side h1{font-size:20px}#side nav{position:static;flex-direction:column;flex-wrap:nowrap;margin:20px 0 0;padding:0;gap:4px}
+#side nav button{text-align:left;border-color:transparent;background:none;padding:10px 12px}#side nav button:hover{background:var(--soft)}#side nav button[aria-selected=true]{background:var(--acc)}
+#error,#view{grid-column:2}#side{grid-row:1/span 2}#error:empty{display:none}#error{margin:28px 0 0}#view{padding-top:28px}#view>div>p:first-child{margin-top:0;max-width:70ch}#view .about{max-width:560px}}
+@media(min-width:1240px){.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.cards>:not(.card),.cards>.wide{grid-column:1/-1}.cards>.card:not(.wide){display:flex;flex-direction:column;align-items:stretch}.cards>.card>.steps{margin-top:auto;padding-top:10px}.cards>.card>button{align-self:flex-start}}
 </style></head><body><main>
-<header id="top"><a class="brand" href="../"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"><path d="M41.98 23.06A18 18 0 1 1 24.94 6.02"/><path d="M33.49 23.5A9.5 9.5 0 1 1 24.5 14.51"/></g><circle cx="24" cy="24" r="2.6" fill="var(--acc)"/><circle cx="37.4" cy="10.6" r="5" fill="var(--dot)"/></svg><span>Client<b>Radar</b></span><span class="tag">SMM</span></a><h1 style="margin-top:18px">Клієнти для SMM</h1><p class="mute" id="sub"></p></header>
-<section id="lock" hidden><div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"><path d="M41.98 23.06A18 18 0 1 1 24.94 6.02"/><path d="M33.49 23.5A9.5 9.5 0 1 1 24.5 14.51"/></g><circle cx="24" cy="24" r="2.6" fill="var(--acc)"/><circle cx="37.4" cy="10.6" r="5" fill="var(--dot)"/></svg><span><span>Client<b>Radar</b></span><span class="tag">SMM</span></span></div><h1>Увійдіть, щоб побачити свіжі заявки</h1><form novalidate><div class="field"><label for="login">Логін</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-hint" required><p class="hint" id="login-hint"></p></div><div class="field"><label for="password">Пароль</label><div class="pass"><input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="password-hint" required><button type="button" id="eye" aria-pressed="false">Показати</button></div><p class="hint" id="password-hint"></p></div><button id="enter">Увійти</button></form><p class="mute">На цьому пристрої вхід збережеться.</p></section><p id="error" role="alert"></p>
-<nav role="tablist" id="tabs"></nav><div id="view"></div>
+<section id="promo"><svg class="radar" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M41.98 23.06A18 18 0 1 1 24.94 6.02"/><path d="M33.49 23.5A9.5 9.5 0 1 1 24.5 14.51"/></g><circle cx="24" cy="24" r="2.6" fill="currentColor"/><circle cx="37.4" cy="10.6" r="5" fill="#ff9a6b"/></svg><h2>Клієнти, які вже шукають SMM</h2><ul><li>Свіжі заявки з Threads, Telegram, бірж і сайтів вакансій</li><li>Готова чернетка повідомлення до кожної заявки</li><li>Позначки, кому написано і хто відповів</li></ul></section>
+<aside id="side"><header id="top"><a class="brand" href="../"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"><path d="M41.98 23.06A18 18 0 1 1 24.94 6.02"/><path d="M33.49 23.5A9.5 9.5 0 1 1 24.5 14.51"/></g><circle cx="24" cy="24" r="2.6" fill="var(--acc)"/><circle cx="37.4" cy="10.6" r="5" fill="var(--dot)"/></svg><span>Client<b>Radar</b></span><span class="tag">SMM</span></a><h1 style="margin-top:18px">Клієнти для SMM</h1><p class="mute" id="sub"></p></header><nav role="tablist" id="tabs"></nav></aside>
+<section id="lock" hidden><div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"><path d="M41.98 23.06A18 18 0 1 1 24.94 6.02"/><path d="M33.49 23.5A9.5 9.5 0 1 1 24.5 14.51"/></g><circle cx="24" cy="24" r="2.6" fill="var(--acc)"/><circle cx="37.4" cy="10.6" r="5" fill="var(--dot)"/></svg><span><span>Client<b>Radar</b></span><span class="tag">SMM</span></span></div><h1>Увійдіть, щоб побачити свіжі заявки</h1><form novalidate><div class="field"><label for="login">Логін</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-hint" required><p class="hint" id="login-hint"></p></div><div class="field"><label for="password">Пароль</label><div class="pass"><input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="password-hint" required><button type="button" id="eye" aria-pressed="false">Показати</button></div><p class="hint" id="password-hint"></p></div><label class="remember"><input type="checkbox" id="remember" checked>Запам'ятати мене</label><button id="enter">Увійти</button></form></section><p id="error" role="alert"></p>
+<div id="view"></div>
 </main><script>
 let D=null,sets={},TABS=[],tab="ua";
 const KEY='smm-leads-progress';let mem={},moved=false;
@@ -91,7 +106,7 @@ el('div',{className:'row steps'},...(now==='deleted'?[]:steps),del),
 m?.log.length?el('p',{className:'mute',textContent:m.log.map(([k,at])=>`${LABEL[k]} ${day(at)}`).join(' → ')}):null,
 now==='new'&&!m?.note?null:note].filter(Boolean));return c}
 const adsUrl=q=>'https://www.facebook.com/ads/library/?'+new URLSearchParams({active_status:'active',ad_type:'all',country:'UA',q,search_type:'keyword_unordered',media_type:'all','publisher_platforms[0]':'instagram'});
-function addOwn(){const box=el('div',{className:'card'},el('h3',{textContent:'Знайти рекламу й додати клієнта'}),el('p',{className:'mute',textContent:'Відкрийте рекламу своєї ніші, виберіть бізнес і вставте посилання на його Instagram. Картка з текстом з\'явиться нижче.'}),
+function addOwn(){const box=el('div',{className:'card wide'},el('h3',{textContent:'Знайти рекламу й додати клієнта'}),el('p',{className:'mute',textContent:'Відкрийте рекламу своєї ніші, виберіть бізнес і вставте посилання на його Instagram. Картка з текстом з\'явиться нижче.'}),
 el('div',{className:'row'},...D.niches.map(n=>link(adsUrl(n.ads),n.name))));
 const url=el('input',{placeholder:'instagram.com/назва або @назва',ariaLabel:'Instagram клієнта'}),err=el('p',{className:'wait'});
 const form=el('form',{className:'row steps'},url,el('button',{textContent:'➕ Додати'}));
@@ -101,11 +116,11 @@ msg:'Вітаю! {Побачила|Побачив} вашу рекламу в In
 if(D.leads.some(x=>x.url.toLowerCase()===l.url)){err.textContent='Цей клієнт уже є у списку.';return}
 D.leads.push(l);mem[l.url]={state:'new',log:[],lead:l};save();redraw()};
 box.append(form,err);return box}
-const mine=()=>{const v=el('div',{},el('p',{textContent:'Усі, кому вже писали. Нотатки й позначки зберігаються лише в цьому браузері.'}));
+const mine=()=>{const v=el('div',{className:'cards'},el('p',{textContent:'Усі, кому вже писали. Нотатки й позначки зберігаються лише в цьому браузері.'}));
 [['⏰ Варто нагадати',waiting],['🤝 Клієнти',l=>state(l)==='client'],['💬 Відповіли',l=>state(l)==='replied'],['✉️ Написано, чекаємо',l=>state(l)==='wrote'&&!waiting(l)]].forEach(([h,f])=>{
 const items=D.leads.filter(f);if(items.length)v.append(el('h2',{textContent:`${h} (${items.length})`}),...items.map(card))});
 if(v.children.length===1)v.append(el('p',{textContent:'Поки порожньо. Натисніть «Написано» на картці, і клієнт з\'явиться тут.'}));return v};
-const trash=()=>el('div',{},el('p',{textContent:'Видалені можна повернути.'}),...D.leads.filter(l=>state(l)==='deleted').map(card));
+const trash=()=>el('div',{className:'cards'},el('p',{textContent:'Видалені можна повернути.'}),...D.leads.filter(l=>state(l)==='deleted').map(card));
 const place=l=>{const s=l.source;if(/@workua/.test(s))return 'Work.ua';if(/@robotaua|@robota_/.test(s))return 'robota.ua';if(/^Telegram/.test(s))return 'Telegram';
 if(s==='Threads')return s;if(l.kind==='cold')return /instagram\.com/.test(l.url)?'Instagram':'Новини';return s};
 const places=l=>[...new Set([place(l),/instagram\.com/.test(l.contact||'')&&'Instagram',/t\.me/.test(l.contact||'')&&'Telegram'].filter(Boolean))];
@@ -116,10 +131,10 @@ const names=[...new Set([...Object.keys(n),...FIRST.slice(0,3)])].sort((a,b)=>ra
 const chip=(text,on,go)=>{const b=el('button',{textContent:text,className:'step chip',ariaPressed:String(on)});b.onclick=()=>{go();localStorage.setItem(PICK,JSON.stringify([...picked]));show(tab,true)};return b};
 const on=names.filter(k=>picked.has(k));
 return el('div',{className:'row',role:'group',ariaLabel:'Джерела'},chip('Усі джерела',!on.length,()=>picked=new Set()),...names.map(k=>chip(`${k} (${n[k]||0})`,picked.has(k),()=>picked.has(k)?picked.delete(k):picked.add(k))))}
-const list=(all,intro)=>{const v=el('div',{},el('p',{textContent:intro}),filters(all)),known=new Set(all.flatMap(places).concat(FIRST.slice(0,3))),on=[...picked].filter(k=>known.has(k)),items=on.length?all.filter(l=>places(l).some(k=>on.includes(k))):all;
+const list=(all,intro)=>{const v=el('div',{className:'cards'},el('p',{textContent:intro}),filters(all)),known=new Set(all.flatMap(places).concat(FIRST.slice(0,3))),on=[...picked].filter(k=>known.has(k)),items=on.length?all.filter(l=>places(l).some(k=>on.includes(k))):all;
 if(!items.length)v.append(el('p',{className:'mute',textContent:'За вибраними джерелами зараз нікого немає.'}));
 items.forEach((l,i)=>{if(i===0||i===TOP)v.append(el('h2',{textContent:i?'Далі за списком':'Почати з цих'}));v.append(card(l))});return v};
-const texts=()=>{const v=el('div',{},el('p',{textContent:'Відповіді, коли клієнт уже написав. Слова у фігурних дужках замінити своїми.'}));
+const texts=()=>{const v=el('div',{className:'cards'},el('p',{textContent:'Відповіді, коли клієнт уже написав. Слова у фігурних дужках замінити своїми.'}));
 [['Відповіді',D.replies],['Нагадування',D.remind],['Відповіді англійською',D.enReplies]].forEach(([h,o])=>{v.append(el('h2',{textContent:h}));
 Object.entries(o).forEach(([k,val])=>{const c=el('div',{className:'card'},el('h3',{textContent:k}));[val].flat().forEach(t=>{const b=el('button',{textContent:'Копіювати текст'});const s=fill(t);b.onclick=()=>copy(s,b);c.append(el('div',{className:'msg',textContent:s}),b)});v.append(c)})});
 v.append(el('h2',{textContent:'Що запитати в клієнта'}),el('ol',{},...D.brief.map(t=>el('li',{textContent:fill(t)}))));return v};
@@ -134,7 +149,7 @@ const tabs=()=>[['mine',`Мої клієнти (${sets.mine.length})`,mine],['ua
 ['en',`Іноземні (${sets.en.length})`,()=>list(sets.en,'Запити англійською. На біржах для відповіді потрібен акаунт.')],
 ['cold',`Можна запропонувати (${sets.cold.length})`,()=>{const v=list(sets.cold,'Вони SMM не шукали, але мають рекламу, щойно відкрилися або є в каталозі малого бізнесу. Угорі ті, кому можна написати напряму і кому SMM потрібен зараз. Не більше 5 повідомлень на день, кожне трохи змінювати.');v.firstChild.after(addOwn());return v}],
 ['texts','Відповіді клієнтам',texts],['me','Мої дані',about],['trash',`Видалені (${sets.gone.length})`,trash]];
-function sub(){const n=k=>D.leads.filter(l=>state(l)===k).length;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.${D.until?` Доступ діє до ${new Date(D.until).toLocaleDateString('uk-UA')}, далі 499 грн на місяць.`:''}`}
+function sub(){const n=k=>D.leads.filter(l=>state(l)===k).length;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.${D.until?` Доступ діє до ${new Date(D.until).toLocaleDateString('uk-UA')}.`:''}`}
 function redraw(){sets=split();TABS=tabs();sub();show(tab,true)}
 function show(id,stay){tab=id;document.getElementById('tabs').replaceChildren(...TABS.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',ariaSelected:String(k===id)});b.onclick=()=>show(k);return b}));
 document.getElementById('view').replaceChildren(TABS.find(t=>t[0]===id)[2]());if(!stay)scrollTo(0,0)}
@@ -153,22 +168,24 @@ if(!starts[id]){starts[id]=new Date().toISOString();localStorage.setItem(STARTS,
 until=new Date(Math.min(Date.parse(last),Date.parse(starts[id])+days*864e5)).toISOString()}
 if(until&&Date.parse(until)<Date.now())throw 'ended';
 return {...await ask(await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']),box),until}}
-const ENDED='Термін доступу закінчився. Продовжити: 499 грн на місяць.',WRONG='Неправильний логін або пароль. Перевірте, чи немає зайвих символів, і спробуйте ще раз.',GONE='Доступ закінчився або змінився. Увійдіть ще раз. Продовжити доступ: 499 грн на місяць.';
+const ENDED='Термін доступу завершився. Щоб оформити підписку, зверніться до адміністратора.',WRONG='Неправильний логін або пароль. Перевірте, чи немає зайвих символів, і спробуйте ще раз.',GONE='Доступ завершився або змінився. Увійдіть ще раз або зверніться до адміністратора.';
 const FIELDS={login:'Введіть логін',password:'Введіть пароль'};
 function invalid(id,hint=''){$(id).setAttribute('aria-invalid','true');$(id+'-hint').textContent=hint}
 function valid(id){$(id).removeAttribute('aria-invalid');$(id+'-hint').textContent=''}
 function fail(message,fields=[]){$('error').textContent=message;$('error').className='bad';fields.forEach(id=>invalid(id));const c=$('lock');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
 // Поки людина не увійшла, помилки показуємо в самій картці, над кнопкою.
-function locked(on){document.body.classList.toggle('locked',on);$('lock').hidden=!on;if(on)$('enter').before($('error'));else $('tabs').before($('error'))}
+function locked(on){document.body.classList.toggle('locked',on);$('lock').hidden=!on;if(on)document.querySelector('.remember').before($('error'));else $('view').before($('error'))}
 function busy(on){$('enter').disabled=on;$('enter').textContent=on?'Входимо…':'Увійти'}
-function saved(){try{return JSON.parse(localStorage.getItem(PASS))}catch{return null}}
+// Без «Запам'ятати мене» вхід живе лише до закриття вкладки.
+function saved(){try{return JSON.parse(localStorage.getItem(PASS)||sessionStorage.getItem(PASS))}catch{return null}}
+function forget(){localStorage.removeItem(PASS);sessionStorage.removeItem(PASS)}
 function lock(){D=null;locked(true);$('tabs').replaceChildren();$('view').replaceChildren();$('sub').textContent=''}
 async function refresh(){let next;try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;next=await r.json()}
 catch{$('error').textContent='Не вдалося завантажити список. Перевірте інтернет і оновіть сторінку.';return}
-if(!moved&&(D||!box))$('error').textContent='';if(D?.until&&Date.parse(D.until)<Date.now()){lock();box=next;fail(ENDED);localStorage.removeItem(PASS);return}
+if(!moved&&(D||!box))$('error').textContent='';if(D?.until&&Date.parse(D.until)<Date.now()){lock();box=next;fail(ENDED);forget();return}
 if(box&&box.iv===next.iv)return;box=next;const pass=saved();if(pass)await unlock(pass)}
-async function unlock(pass,typed){let data;try{data=await decrypt(box,pass)}catch(e){localStorage.removeItem(PASS);lock();if(e==='ended')fail(ENDED);else if(typed){fail(WRONG,Object.keys(FIELDS));$('password').focus();$('password').select()}else fail(GONE);return}
-const first=!D&&!me.name;localStorage.setItem(PASS,JSON.stringify(pass));$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);locked(false);D=data;
+async function unlock(pass,typed){let data;try{data=await decrypt(box,pass)}catch(e){forget();lock();if(e==='ended')fail(ENDED);else if(typed){fail(WRONG,Object.keys(FIELDS));$('password').focus();$('password').select()}else fail(GONE);return}
+const first=!D&&!me.name;if(typed){forget();($('remember').checked?localStorage:sessionStorage).setItem(PASS,JSON.stringify(pass))}$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);locked(false);D=data;
 const urls=new Set(D.leads.map(l=>l.url));Object.values(mem).forEach(m=>{if(m.lead&&!urls.has(m.lead.url))D.leads.push(m.lead)});
 if(first)tab='me';if(!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName)||first)redraw()}
 $('eye').onclick=()=>{const shown=$('password').type==='text';$('password').type=shown?'password':'text';$('eye').textContent=shown?'Показати':'Сховати';$('eye').setAttribute('aria-pressed',String(!shown))};
