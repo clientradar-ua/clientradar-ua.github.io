@@ -23,7 +23,7 @@ textarea{font:inherit;font-size:15px;width:100%;margin-top:10px;padding:8px 12px
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:none}}
 </style></head><body><main>
 <h1>Клієнти для SMM</h1><p class="mute" id="sub"></p>
-<section id="lock" hidden><form><input type="password" aria-label="Пароль" placeholder="Пароль" autocomplete="current-password" required><button>Відкрити</button></form><p>Пароль потрібно ввести один раз на цьому пристрої.</p></section><p id="error" role="alert"></p>
+<section id="lock" hidden><form><input name="login" aria-label="Логін" placeholder="Логін" autocomplete="username" autocapitalize="none" spellcheck="false" required><input name="password" type="password" aria-label="Пароль" placeholder="Пароль" autocomplete="current-password" required><button>Увійти</button></form><p>Увійти потрібно один раз на цьому пристрої.</p></section><p id="error" role="alert"></p>
 <nav role="tablist" id="tabs"></nav><div id="view"></div>
 </main><script>
 let D=null,sets={},TABS=[],tab="ua";
@@ -122,23 +122,35 @@ const tabs=()=>[['mine',`Мої клієнти (${sets.mine.length})`,mine],['ua
 ['en',`Іноземні (${sets.en.length})`,()=>list(sets.en,'Запити англійською. На біржах для відповіді потрібен акаунт.')],
 ['cold',`Можна запропонувати (${sets.cold.length})`,()=>{const v=list(sets.cold,'Вони SMM не шукали, але мають рекламу, щойно відкрилися або є в каталозі малого бізнесу. Угорі ті, кому можна написати напряму і кому SMM потрібен зараз. Не більше 5 повідомлень на день, кожне трохи змінювати.');v.firstChild.after(addOwn());return v}],
 ['texts','Відповіді клієнтам',texts],['me','Мої дані',about],['trash',`Видалені (${sets.gone.length})`,trash]];
-function sub(){const n=k=>D.leads.filter(l=>state(l)===k).length;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.`}
+function sub(){const n=k=>D.leads.filter(l=>state(l)===k).length;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.${D.until?` Доступ діє до ${new Date(D.until).toLocaleDateString('uk-UA')}, далі 499 грн на місяць.`:''}`}
 function redraw(){sets=split();TABS=tabs();sub();show(tab,true)}
 function show(id,stay){tab=id;document.getElementById('tabs').replaceChildren(...TABS.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',ariaSelected:String(k===id)});b.onclick=()=>show(k);return b}));
 document.getElementById('view').replaceChildren(TABS.find(t=>t[0]===id)[2]());if(!stay)scrollTo(0,0)}
-const $=id=>document.getElementById(id),b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),PASS='smm-leads-password';
-let box=null;
-const DATA=location.hostname==='localhost'?'data.json':'https://rostyslavkuzmych2.github.io/smm-leads/data.json';
-async function decrypt(box,pass){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
-const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(box.salt),iterations:box.iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
-return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(box.iv)},key,b64(box.data))))}
+const $=id=>document.getElementById(id),b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),PASS='smm-leads-access';
+// Коли на цьому пристрої вперше увійшли під кожним логіном.
+const STARTS='smm-leads-starts';let box=null;
+const DATA=location.hostname==='localhost'?'members.json':'https://rostyslavkuzmych2.github.io/smm-leads/members.json';
+const text=t=>new TextEncoder().encode(t),ask=async(key,box)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(box.iv)},key,b64(box.data))));
+// Пароль відкриває лише власну копію ключа, а ключ відкриває список.
+async function decrypt(box,{login,password}){const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',text('smm-leads:'+login)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24),mine=box.members[id];if(!mine)throw 0;
+const base=await crypto.subtle.importKey('raw',text(password),'PBKDF2',false,['deriveKey']);
+const own=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(mine.salt),iterations:box.iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
+const {key,until:last,days}=await ask(own,mine);let until=last;
+if(days){let starts={};try{starts=JSON.parse(localStorage.getItem(STARTS)||'{}')}catch{}
+if(!starts[id]){starts[id]=new Date().toISOString();localStorage.setItem(STARTS,JSON.stringify(starts))}
+until=new Date(Math.min(Date.parse(last),Date.parse(starts[id])+days*864e5)).toISOString()}
+if(until&&Date.parse(until)<Date.now())throw 0;
+return {...await ask(await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']),box),until}}
+const ENDED='Не вдалося увійти: логін чи пароль не підійшли або термін доступу закінчився. Продовжити доступ: 499 грн на місяць.';
+function lock(){D=null;$('lock').hidden=false;$('tabs').replaceChildren();$('view').replaceChildren();$('sub').textContent=''}
 async function refresh(){let next;try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;next=await r.json()}
 catch{$('error').textContent='Не вдалося завантажити список. Перевірте інтернет і оновіть сторінку.';return}
-if(!moved)$('error').textContent='';if(box&&box.iv===next.iv)return;box=next;const pass=localStorage.getItem(PASS);if(pass)await unlock(pass);else $('lock').hidden=false}
-async function unlock(pass){let data;try{data=await decrypt(box,pass)}catch{localStorage.removeItem(PASS);$('lock').hidden=false;$('error').textContent='Пароль не підійшов.';return}
-const first=!D&&!me.name;localStorage.setItem(PASS,pass);$('error').textContent='';$('lock').hidden=true;D=data;
+if(!moved)$('error').textContent='';if(D?.until&&Date.parse(D.until)<Date.now()){lock();box=next;$('error').textContent=ENDED;localStorage.removeItem(PASS);return}
+if(box&&box.iv===next.iv)return;box=next;let pass=null;try{pass=JSON.parse(localStorage.getItem(PASS))}catch{}if(pass)await unlock(pass);else $('lock').hidden=false}
+async function unlock(pass){let data;try{data=await decrypt(box,pass)}catch{localStorage.removeItem(PASS);lock();$('error').textContent=ENDED;return}
+const first=!D&&!me.name;localStorage.setItem(PASS,JSON.stringify(pass));$('error').textContent='';$('lock').hidden=true;D=data;
 const urls=new Set(D.leads.map(l=>l.url));Object.values(mem).forEach(m=>{if(m.lead&&!urls.has(m.lead.url))D.leads.push(m.lead)});
 if(first)tab='me';if(!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName)||first)redraw()}
-document.querySelector('#lock form').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');i.blur();unlock(i.value.trim())};
+document.querySelector('#lock form').onsubmit=e=>{e.preventDefault();document.activeElement?.blur();if(box)unlock({login:e.target.login.value.trim().toLowerCase(),password:e.target.password.value.trim()})};
 receive().then(()=>{restore();if(moved)$('error').textContent='Позначки й нотатки перенесено зі старої адреси.';return refresh()});setInterval(refresh,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 </script></body></html>
